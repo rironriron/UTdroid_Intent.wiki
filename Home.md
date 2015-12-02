@@ -30,4 +30,19 @@
  * 画面遷移のアニメーション
 
 
-## hoge
+## 明示的なIntent
+
+
+## 暗黙のIntent
+
+
+## 結果を求めるIntent
+
+
+## URLスキーム
+
+
+## Broadcast Intent
+
+
+## 画面遷移アニメーション
