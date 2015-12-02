@@ -39,10 +39,46 @@
 ## 結果を求めるIntent
 
 
-## URLスキーム
-
-
 ## Broadcast Intent
 
 
+## Intentを受け取る宣言
+
+
+## URLスキーム
+* ブラウザ等で指定のURLリンクを踏んだ時に、自分のアプリを呼び出してもらえる機能
+* AndroidManifest.xml 内で指定する
+* 自社ドメインに反応するアプリは多い
+ * 例）http://twitter.com　→　Twitterアプリ
+ * 例）http://facebook.com　→　Facebookアプリ
+* 広く使われているパターンが存在するので注意
+ * tel:
+ * mailto:
+ * geo:
+
+```
+    <!-- "utdroid://seminar"で始まるURLに反応 -->
+    <intent-filter>
+        <category android:name="android.intent.category.BROWSABLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="utdroid" android:host="seminar" />
+    </intent-filter>
+```
+
 ## 画面遷移アニメーション
+* 画面遷移の直後にアニメーションを指定する（なぜか直前ではない）
+* 戻って来る時のアニメーションも指定可能
+* 以下の要素を組み合わせて res/anim/*.xml に記述しておく
+ * 透明度
+ * 拡大縮小
+ * 移動
+ * 伸縮
+ * 回転
+
+```
+    /* SubActivityを開く */
+    Intent intent = new Intent(MainActivity.this, SubActivity.class);
+    startActivity(intent);
+    /* アニメーションを付与 */
+    overridePendingTransition(R.anim.open_slide_left, R.anim.close_slide_left_half);
+```
