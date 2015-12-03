@@ -192,3 +192,7 @@
     /* アニメーションを付与 */
     overridePendingTransition(R.anim.open_slide_left, R.anim.close_slide_left_half);
 ```
+
+***
+
+[トップに戻る](https://github.com/rironriron/UTdroid_Lecture/wiki)
